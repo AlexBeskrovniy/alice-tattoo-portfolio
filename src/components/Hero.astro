@@ -1,0 +1,521 @@
+---
+import { Image } from "astro:assets";
+import heroImage from "@images/hero3.webp";
+---
+
+<section class="hero" id="hero" aria-label="Main image">
+    <div class="hero-media" id="hero-media">
+        <Image
+            class="hero-image"
+            id="hero-image"
+            src={heroImage}
+            alt={'Nice black tattoo'}
+            decoding={'async'}
+            fetchpriority={'high'}
+        />
+
+        {/* Decor gradient elements */}
+        <div class="hero-scrim-top" aria-hidden="true"></div>
+        <div class="hero-scrim-side" aria-hidden="true"></div>
+        <div class="hero-scrim-bottom" aria-hidden="true"></div>
+        <div class="hero-crimson-glow" aria-hidden="true"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+    </div>
+
+    {/* Decor layout elements */}
+    <div class="hero-frame" aria-hidden="true">
+        <span class="hero-crossmark hero-crossmark--tl"></span>
+        <span class="hero-crossmark hero-crossmark--tr"></span>
+        <span class="hero-crossmark hero-crossmark--bl"></span>
+        <span class="hero-crossmark hero-crossmark--br"></span>
+    </div>
+
+    <div class="hero-content">
+        <div class="hero-copy">
+            <div class="hero-kicker">
+                <span class="kicker-line" aria-hidden="true"></span>
+                <span class="mono-tag">СТУДИЯ ХУДОЖЕСТВЕННОЙ ТАТУИРОВКИ</span>
+            </div>
+
+            {/* Contrast header */}
+            <h1 class="hero-title">
+                {/*<span class="title-line">Вечная</span>*/}
+                <span class="title-line title-line--crimson">Бью лежачего</span>
+            </h1>
+
+            {/* Manifest */}
+            <p class="hero-subtitle">
+                Блэкворк, гравюра, графика, випшейдинг - плати - лети, ёбана.
+            </p>
+
+            {/* Action buttons */}
+            <div class="hero-actions">
+                <a
+                    href=""
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-telegram"
+                    id="hero-telegram-btn"
+                >
+                    <span class="btn-sheen" aria-hidden="true"></span>
+                    <svg class="tg-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M21.9 3.6c-.2-.2-.5-.3-.9-.2L2.6 10.6c-.4.2-.6.5-.6.9s.3.7.7.8l4.7 1.5 1.8 5.6c.1.4.4.6.8.7h.1c.3 0 .6-.2.8-.4l2.6-2.7 4.7 3.5c.2.1.4.2.7.2.2 0 .3 0 .5-.1.3-.1.6-.4.6-.8l2.5-15.2c.1-.4 0-.8-.2-1zm-4.1 4.2-7.5 6.8-.3 2.9-1.2-3.8 9-5.9z"/>
+                    </svg>
+                    <span class="btn-label">Написать в Telegram</span>
+                    <span class="btn-handle">@miranoir_ink</span>
+                </a>
+
+                <a href="#gallery" class="btn-ghost">
+                    <span>Галлерея</span>
+                    <span class="btn-arrow" aria-hidden="true">↓</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style lang="scss">
+@use '../styles/mixins' as *;
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    background-color: var(--bg-void);
+
+    &-media {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+    }
+
+    &-image {
+        --scale: 1.03;
+        --translate-x: 0px;
+        --translate-y: 0px;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center; 
+        transform: scale(var(--scale)) translate3d(var(--translate-x), var(--translate-y), 0px);
+        transform-origin: top left;
+        transition: transform 0.6s var(--ease-editorial);
+        filter: grayscale(100%) contrast(1.12) brightness(0.95);
+        will-change: transform;
+
+        @include mediaQuery(md) {
+            --scale: 1.3;
+        }
+    }
+    
+    // Decor gradient elements
+    &-scrim-top {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 170px;
+        background: linear-gradient(
+            to bottom,
+            rgba(5, 5, 6, 0.78) 0%,
+            rgba(5, 5, 6, 0.26) 55%,
+            rgba(5, 5, 6, 0) 100%
+        );
+        pointer-events: none;
+    }
+
+    &-scrim-side {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to right,
+            rgba(5, 5, 6, 0.88) 0%,
+            rgba(5, 5, 6, 0.52) 40%,
+            rgba(5, 5, 6, 0) 70%,
+            rgba(5, 5, 6, 0.2) 100%
+        );
+        pointer-events: none;
+    }
+
+    &-scrim-bottom {
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 48%;
+        background: linear-gradient(
+            to top,
+            rgba(5, 5, 6, 0.95) 0%,
+            rgba(5, 5, 6, 0.56) 46%,
+            rgba(5, 5, 6, 0) 100%
+        );
+        pointer-events: none;
+    }
+
+    &-crimson-glow {
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 14% 78%, rgba(150, 12, 23, 0.24) 0%, transparent 44%),
+            radial-gradient(circle at 92% 18%, rgba(69, 6, 11, 0.28) 0%, transparent 38%);
+        pointer-events: none;
+        mix-blend-mode: screen;
+    }
+
+    &-grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.055;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.55) 0.5px, transparent 0.5px);
+        background-size: 3px 3px;
+        pointer-events: none;
+        mix-blend-mode: overlay;
+    }
+
+    // Decor layout elements
+    &-frame {
+        position: absolute;
+        inset: calc(var(--header-h) + 18px) 18px 66px 18px;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    &-crossmark {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        opacity: 0.85;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            background: var(--red-crimson);
+        }
+
+        &::before {
+            top: 5px;
+            left: 0;
+            width: 11px;
+            height: 1px;
+        }
+
+        &::after {
+            top: 0;
+            left: 5px;
+            width: 1px;
+            height: 11px;
+        }
+
+        &--tl {
+            top: 0;
+            left: 0;
+        }
+
+        &--tr {
+            top: 0;
+            right: 0;
+        }
+
+        &--bl {
+            bottom: 0;
+            left: 0;
+        }
+        
+        &--br {
+            bottom: 0;
+            right: 0;
+        }
+    }
+
+    &-content {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: calc(var(--header-h) + 40px) 20px 36px;
+    }
+
+    &-copy {
+        max-width: 680px;
+        animation: fadeUpEditorial 0.95s var(--ease-editorial) both;
+    }
+
+    @keyframes fadeUpEditorial {
+        from {
+            opacity: 0;
+            transform: translateY(22px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    &-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .kicker-line {
+        width: 32px;
+        height: 1.5px;
+        background: var(--red-arterial);
+        box-shadow: 0 0 10px var(--glow-crimson);
+    }
+
+    &-title {
+        font-family: var(--font-display);
+        font-size: clamp(54px, 13.5vw, 122px);
+        font-weight: 600;
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+        color: var(--white-pure);
+        margin-bottom: 24px;
+        text-shadow: 0 12px 42px rgba(0, 0, 0, 0.8);
+    }
+
+    .title-line {
+        display: block;
+    }
+
+    .title-line--crimson {
+        font-style: italic;
+        font-weight: 600;
+        background: linear-gradient(
+            112deg,
+            #ff424e 0%,
+            #e01928 42%,
+            #a80e1a 82%,
+            #6b0710 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 8px 26px rgba(212, 20, 34, 0.35));
+    }
+
+    .hero-subtitle {
+        font-size: 15px;
+        font-weight: 300;
+        line-height: 1.65;
+        color: var(--white-stark);
+        max-width: 490px;
+        margin-bottom: 34px;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .btn-telegram {
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 54px;
+        padding: 0 26px;
+        background: linear-gradient(135deg, var(--red-arterial) 0%, var(--red-crimson) 55%, var(--red-blood) 100%);
+        color: var(--white-pure);
+        border: 1px solid rgba(255, 92, 102, 0.55);
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        box-shadow:
+            0 12px 34px rgba(0, 0, 0, 0.72),
+            0 0 28px rgba(212, 20, 34, 0.42);
+        transition:
+            transform 0.35s var(--ease-editorial),
+            box-shadow 0.35s var(--ease-editorial),
+            border-color 0.3s ease;
+    }
+
+    .btn-telegram--full {
+        width: 100%;
+    }
+
+    .btn-sheen {
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 75%;
+        height: 100%;
+        background: linear-gradient(
+            110deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.32) 50%,
+            transparent 100%
+        );
+        transform: skewX(-20deg);
+        transition: left 0.65s var(--ease-editorial);
+        pointer-events: none;
+    }
+
+    .btn-telegram:hover {
+        transform: translateY(-2px);
+        border-color: var(--white-pure);
+        box-shadow:
+            0 16px 40px rgba(0, 0, 0, 0.82),
+            0 0 38px rgba(255, 42, 56, 0.58);
+    }
+
+    .btn-telegram:hover .btn-sheen {
+        left: 145%;
+    }
+
+    .btn-telegram:active {
+        transform: translateY(0);
+    }
+
+    .tg-icon {
+        flex-shrink: 0;
+    }
+
+    .btn-handle {
+        display: none;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        text-transform: none;
+        color: rgba(255, 255, 255, 0.85);
+        padding-left: 12px;
+        border-left: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 0 24px;
+        border: 1px solid var(--line-medium);
+        background: rgba(5, 5, 6, 0.45);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--white-stark);
+        transition:
+            border-color 0.25s ease,
+            color 0.25s ease,
+            background-color 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+        border-color: var(--red-arterial);
+        color: var(--white-pure);
+        background: rgba(212, 20, 34, 0.14);
+    }
+
+    .btn-arrow {
+        color: var(--red-arterial);
+        transition: transform 0.3s var(--ease-editorial);
+    }
+
+    .btn-ghost:hover .btn-arrow {
+        transform: translateY(3px);
+    }
+
+//     @media (min-width: 640px) {
+//   .header-inner,
+//   .hero-content,
+//   .rail-inner {
+//     padding-left: 36px;
+//     padding-right: 36px;
+//   }
+//
+//   .hero-frame {
+//     inset: calc(var(--header-h) + 24px) 36px 72px 36px;
+//   }
+//
+//   .hero-actions {
+//     flex-direction: row;
+//     align-items: center;
+//   }
+//
+//   .btn-handle {
+//     display: inline;
+//   }
+//
+//   .hero-subtitle {
+//     font-size: 16px;
+//   }
+// }
+//
+// @media (min-width: 960px) {
+//   :root {
+//     --header-h: 84px;
+//   }
+//
+//   .desktop-nav {
+//     display: flex;
+//   }
+//
+//   .menu-toggle {
+//     display: none;
+//   }
+//
+//   .hero {
+//     justify-content: space-between;
+//   }
+//
+//   .hero-content {
+//     margin-top: auto;
+//     margin-bottom: auto;
+//     padding-top: calc(var(--header-h) + 24px);
+//     padding-bottom: 24px;
+//   }
+//
+//   .rail-disciplines {
+//     display: inline-flex;
+//   }
+// }
+//
+// @media (min-width: 1280px) {
+//   .header-inner,
+//   .hero-content,
+//   .rail-inner {
+//     padding-left: 56px;
+//     padding-right: 56px;
+//   }
+//
+//   .hero-frame {
+//     inset: calc(var(--header-h) + 28px) 56px 76px 56px;
+//   }
+// }
+
+}
+</style>
+
+<script>
+    const heroImage = document.getElementById('hero-image');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const PARALLAX_RANGE_X = 14; // ±7px horizontal travel
+    const PARALLAX_RANGE_Y = 10; // ±5px vertical travel
+
+    if (!prefersReducedMotion && isFinePointer && heroImage) {
+        heroImage.addEventListener('mousemove', (e) => {
+            const xRatio = (e.clientX / window.innerWidth - 0.5) * PARALLAX_RANGE_X;
+            const yRatio = (e.clientY / window.innerHeight - 0.5) * PARALLAX_RANGE_Y;
+            heroImage.style.setProperty('--translate-x', `${xRatio}px`);
+            heroImage.style.setProperty('--translate-y', `${yRatio}px`);
+        }, { passive: true });
+    }
+</script>

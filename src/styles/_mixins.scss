@@ -1,0 +1,20 @@
+@use "sass:map";
+
+// Mobile first
+$breakpoints: (
+    "sm": 640px,
+    "md": 960px,
+    "lg": 1280px,
+);
+
+@mixin mediaQuery($size) {
+    $width: map.get($breakpoints, $size);
+
+    @if $width {
+        @media (min-width: $width) {
+            @content;
+        }
+    } @else {
+        @warn "Unknown breakpoint `#{$size}`. Available: #{map.keys($breakpoints)}.";
+    }
+}

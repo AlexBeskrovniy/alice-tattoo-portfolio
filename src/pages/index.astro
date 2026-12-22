@@ -1,29 +1,13 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
+import Hero from "@components/Hero.astro";
 ---
 
 <BaseLayout title="Home page">
-    <h1 class='title'>Hello World!</h1>
-    <h2>Fonts test</h2>
-    <p class='test-display'>This is Cormorant font</p>
-    <p class='test-sans'>This is Manrope font</p>
-    <p class='test-mono'>This is JetBrains mono font</p>
+    <main>
+        <Hero />
+    </main>
 </BaseLayout>
 
 <style lang="scss">
-    .title {
-        color: var(--global-color-test);
-    }
-
-    .test {
-        &-display {
-            font-family: var(--font-display);
-        }
-        &-sans {
-            font-family: var(--font-sans);
-        }
-        &-mono {
-            font-family: var(--font-mono);
-        }
-    }
 </style>
