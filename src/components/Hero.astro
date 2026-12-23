@@ -1,7 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import heroImage from "@images/hero3.webp";
-import TelegramBtn from "@components/TelegramBtn.astro";
+import HeroTelegramBtn from "@components/HeroTelegramBtn.astro";
+import HeroActionBtn from "@components/HeroActionBtn.astro";
 ---
 
 <section class="hero" id="hero" aria-label="Main image">
@@ -51,11 +52,8 @@ import TelegramBtn from "@components/TelegramBtn.astro";
 
             {/* Action buttons */}
             <div class="hero-actions">
-                <TelegramBtn />
-                <a href="#gallery" class="btn-ghost">
-                    <span>Галлерея</span>
-                    <span class="btn-arrow" aria-hidden="true">↓</span>
-                </a>
+                <HeroTelegramBtn />
+                <HeroActionBtn />
             </div>
         </div>
     </div>
@@ -342,42 +340,6 @@ import TelegramBtn from "@components/TelegramBtn.astro";
         }
     }
 
-    .btn-ghost {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        min-height: 54px;
-        padding: 0 24px;
-        border: 1px solid var(--line-medium);
-        background: rgba(5, 5, 6, 0.45);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--white-stark);
-        transition:
-            border-color 0.25s ease,
-            color 0.25s ease,
-            background-color 0.25s ease;
-    }
-
-    .btn-ghost:hover {
-        border-color: var(--red-arterial);
-        color: var(--white-pure);
-        background: rgba(212, 20, 34, 0.14);
-    }
-
-    .btn-arrow {
-        color: var(--red-arterial);
-        transition: transform 0.3s var(--ease-editorial);
-    }
-
-    .btn-ghost:hover .btn-arrow {
-        transform: translateY(3px);
-    }
 }
 </style>
 

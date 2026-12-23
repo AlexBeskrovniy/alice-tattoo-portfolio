@@ -18,3 +18,13 @@ $breakpoints: (
         @warn "Unknown breakpoint `#{$size}`. Available: #{map.keys($breakpoints)}.";
     }
 }
+
+@mixin size($width, $height: null) {
+    width: $width;
+
+    @if $height == null {
+        height: $width;
+    } @else {
+        height: $height;
+    }
+}

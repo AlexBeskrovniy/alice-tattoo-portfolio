@@ -1,0 +1,92 @@
+---
+
+---
+<a href="#gallery" class="btn-action">
+    <span class="btn-action-arrows btn-action-arrows-duplicate" aria-hidden="true">
+        {Array.from({ length: 3 }).map((_, i) => (
+        <span class="btn-action-arrow" style={{'--index': i}}></span>
+        ))}
+    </span>
+    <span>Галлерея</span>
+    <span class="btn-action-arrows" aria-hidden="true">
+        {Array.from({ length: 3 }).map((_, i) => (
+        <span class="btn-action-arrow" style={{'--index': i}}></span>
+        ))}
+    </span>
+</a>
+
+<style lang="scss">
+    @use '../styles/mixins.scss' as *;
+
+    .btn {
+        &-action {
+            $root: &;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 54px;
+            padding: 0 24px;
+            border: 1px solid var(--line-medium);
+            background: rgba(5, 5, 6, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--white-stark);
+            transition:
+                border-color 0.25s ease,
+                color 0.25s ease,
+                background-color 0.25s ease;
+
+            @include mediaQuery(sm) {
+                justify-content: center;
+            }
+
+            &:hover {
+                border-color: var(--red-arterial);
+                color: var(--white-pure);
+                background: rgba(212, 20, 34, 0.14);
+
+                #{$root}-arrows {
+                    transform: translateY(3px);
+                }
+            }
+            
+            &-arrows {
+                display: flex;
+                flex-direction: column;
+                gap: 1px;
+                transition: transform 0.25s ease;
+
+                &-duplicate {
+                    margin-right: 4px;
+
+                    @include mediaQuery(sm) {
+                        display: none;
+                    }
+                }
+            }
+
+            &-arrow {
+                display: inline-block;
+                @include size(6px);
+                border-bottom: 1px solid var(--red-arterial);
+                border-right: 1px solid var(--red-arterial);
+                transform: rotate(45deg) translateY(-4px);
+                opacity: 0;
+                animation: 5s infinite blink;
+                animation-delay: calc(var(--index) * 100ms);
+            }
+
+            @keyframes blink {
+                20%, 100% {
+                    opacity: 1;
+                }
+            }
+
+        }
+    }
+</style>
