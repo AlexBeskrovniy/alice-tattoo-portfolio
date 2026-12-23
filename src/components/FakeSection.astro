@@ -1,0 +1,27 @@
+---
+type Props = {
+    id: string;
+    heading: string;
+}
+
+const {
+    id,
+    heading
+} = Astro.props
+---
+
+<section class="stumb" id={id}>
+    <h2>{heading}</h2>
+</section>
+
+<style lang="scss">
+    .stumb {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        background-color: var(--bg-obsidian);
+        color: var(--white-stark);
+        border-top: 1px solid var(--gray-dark);
+    }
+</style>

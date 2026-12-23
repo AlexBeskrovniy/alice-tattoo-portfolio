@@ -1,11 +1,19 @@
 ---
+import { SECTIONS } from "@lib/config";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Hero from "@components/Hero.astro";
+import FakeSection from "@components/FakeSection.astro";
+import Header from "@components/Header.astro";
 ---
 
 <BaseLayout title="Home page">
-    <main>
+    <main class="main">
+        <Header />
         <Hero />
+        <FakeSection id={SECTIONS.gallery} heading="Галлерея" />
+        <FakeSection id={SECTIONS.about} heading="Обзор" />
+        <FakeSection id={SECTIONS.contact} heading="Контакты" />
+        <FakeSection id={SECTIONS.faq} heading="Вопросы" />
     </main>
 </BaseLayout>
 

@@ -28,7 +28,6 @@ const { title } = Astro.props;
     @use '../styles/mixins.scss' as *;
 
     :root {
-        --global-color-test: green;
         // Colors
         // Black and white
         --bg-void: #050506;
@@ -132,39 +131,5 @@ const { title } = Astro.props;
             animation-iteration-count: 1 !important;
             transition-duration: 0.01ms !important;
         }
-    }
-    @media (min-width: 640px) {
-      .header-inner,
-      .rail-inner {
-        padding-left: 36px;
-        padding-right: 36px;
-      }
-
-
-      // .btn-handle {
-      //   display: inline;
-      // }
-    }
-
-    @media (min-width: 960px) {
-      .desktop-nav {
-        display: flex;
-      }
-
-      .menu-toggle {
-        display: none;
-      }
-
-      .rail-disciplines {
-        display: inline-flex;
-      }
-    }
-
-    @media (min-width: 1280px) {
-      .header-inner,
-      .rail-inner {
-        padding-left: 56px;
-        padding-right: 56px;
-      }
     }
 </style>

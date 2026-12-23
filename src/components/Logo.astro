@@ -1,0 +1,71 @@
+---
+
+---
+<a href="/" class="brand" aria-label="Мира Нуар — На главную">
+    <span class="brand-mark" aria-hidden="true">М</span>
+    <span class="brand-stack">
+        <span class="brand-name">МИРА НУАР</span>
+        <span class="brand-sub">АТЕЛЬЕ БЛЭКВОРК</span>
+    </span>
+</a>
+
+<style lang="scss">
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.25s ease;
+}
+
+.brand:hover {
+  opacity: 0.9;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  color: var(--white-pure);
+  border: 1px solid var(--line-crimson-strong);
+  background: rgba(69, 6, 11, 0.38);
+  backdrop-filter: blur(6px);
+  position: relative;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+.brand-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--white-pure);
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--red-arterial);
+  margin-top: 3px;
+}
+
+</style>
