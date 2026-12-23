@@ -32,15 +32,15 @@ import heroImage from "@images/hero3.webp";
 
     <div class="hero-content">
         <div class="hero-copy">
-            <div class="hero-kicker">
-                <span class="kicker-line" aria-hidden="true"></span>
-                <span class="mono-tag">СТУДИЯ ХУДОЖЕСТВЕННОЙ ТАТУИРОВКИ</span>
+            <div class="hero-tag">
+                <span class="hero-tag-line" aria-hidden="true"></span>
+                <span class="mono-text">СТУДИЯ ХУДОЖЕСТВЕННОЙ ТАТУИРОВКИ</span>
             </div>
 
             {/* Contrast header */}
             <h1 class="hero-title">
                 {/*<span class="title-line">Вечная</span>*/}
-                <span class="title-line title-line--crimson">Бью лежачего</span>
+                <span class="hero-title-line hero-title-line--crimson">Бью лежачего</span>
             </h1>
 
             {/* Manifest */}
@@ -87,6 +87,10 @@ import heroImage from "@images/hero3.webp";
     justify-content: flex-end;
     overflow: hidden;
     background-color: var(--bg-void);
+
+    @include mediaQuery(md) {
+        justify-content: space-between;
+    }
 
     &-media {
         position: absolute;
@@ -180,6 +184,14 @@ import heroImage from "@images/hero3.webp";
         inset: calc(var(--header-h) + 18px) 18px 66px 18px;
         pointer-events: none;
         z-index: 2;
+
+        @include mediaQuery(sm) {
+            inset: calc(var(--header-h) + 24px) 36px 72px 36px;
+        }
+
+        @include mediaQuery(lg) {
+            inset: calc(var(--header-h) + 28px) 56px 76px 56px;
+        }
     }
 
     &-crossmark {
@@ -230,6 +242,7 @@ import heroImage from "@images/hero3.webp";
         }
     }
 
+    // Hero text content
     &-content {
         position: relative;
         z-index: 3;
@@ -237,6 +250,23 @@ import heroImage from "@images/hero3.webp";
         max-width: 1440px;
         margin: 0 auto;
         padding: calc(var(--header-h) + 40px) 20px 36px;
+
+        @include mediaQuery(sm) {
+            padding-left: 36px;
+            padding-right: 36px;
+        }
+
+        @include mediaQuery(md) {
+            margin-top: auto;
+            margin-bottom: auto;
+            padding-top: calc(var(--header-h) + 24px);
+            padding-bottom: 24px;
+        }
+
+        @include mediaQuery(lg) {
+            padding-left: 56px;
+            padding-right: 56px;
+        }
     }
 
     &-copy {
@@ -255,18 +285,18 @@ import heroImage from "@images/hero3.webp";
         }
     }
 
-    &-kicker {
+    &-tag {
         display: inline-flex;
         align-items: center;
         gap: 12px;
         margin-bottom: 18px;
-    }
 
-    .kicker-line {
-        width: 32px;
-        height: 1.5px;
-        background: var(--red-arterial);
-        box-shadow: 0 0 10px var(--glow-crimson);
+        &-line {
+            width: 32px;
+            height: 1.5px;
+            background: var(--red-arterial);
+            box-shadow: 0 0 10px var(--glow-crimson);
+        }
     }
 
     &-title {
@@ -278,42 +308,51 @@ import heroImage from "@images/hero3.webp";
         color: var(--white-pure);
         margin-bottom: 24px;
         text-shadow: 0 12px 42px rgba(0, 0, 0, 0.8);
+
+        &-line {
+            display: block;
+
+            &--crimson {
+                font-style: italic;
+                font-weight: 600;
+                background: linear-gradient(
+                    112deg,
+                    #ff424e 0%,
+                    #e01928 42%,
+                    #a80e1a 82%,
+                    #6b0710 100%
+                );
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                filter: drop-shadow(0 8px 26px rgba(212, 20, 34, 0.35));
+            }
+        }
     }
 
-    .title-line {
-        display: block;
-    }
-
-    .title-line--crimson {
-        font-style: italic;
-        font-weight: 600;
-        background: linear-gradient(
-            112deg,
-            #ff424e 0%,
-            #e01928 42%,
-            #a80e1a 82%,
-            #6b0710 100%
-        );
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 8px 26px rgba(212, 20, 34, 0.35));
-    }
-
-    .hero-subtitle {
+    &-subtitle {
         font-size: 15px;
         font-weight: 300;
         line-height: 1.65;
         color: var(--white-stark);
         max-width: 490px;
         margin-bottom: 34px;
+
+        @include mediaQuery(sm) {
+            font-size: 16px;
+        }
     }
 
-    .hero-actions {
+    &-actions {
         display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 14px;
+
+        @include mediaQuery(sm) {
+            flex-direction: row;
+            align-items: center;
+        }
     }
 
     .btn-telegram {
@@ -432,73 +471,6 @@ import heroImage from "@images/hero3.webp";
         transform: translateY(3px);
     }
 
-//     @media (min-width: 640px) {
-//   .header-inner,
-//   .hero-content,
-//   .rail-inner {
-//     padding-left: 36px;
-//     padding-right: 36px;
-//   }
-//
-//   .hero-frame {
-//     inset: calc(var(--header-h) + 24px) 36px 72px 36px;
-//   }
-//
-//   .hero-actions {
-//     flex-direction: row;
-//     align-items: center;
-//   }
-//
-//   .btn-handle {
-//     display: inline;
-//   }
-//
-//   .hero-subtitle {
-//     font-size: 16px;
-//   }
-// }
-//
-// @media (min-width: 960px) {
-//   :root {
-//     --header-h: 84px;
-//   }
-//
-//   .desktop-nav {
-//     display: flex;
-//   }
-//
-//   .menu-toggle {
-//     display: none;
-//   }
-//
-//   .hero {
-//     justify-content: space-between;
-//   }
-//
-//   .hero-content {
-//     margin-top: auto;
-//     margin-bottom: auto;
-//     padding-top: calc(var(--header-h) + 24px);
-//     padding-bottom: 24px;
-//   }
-//
-//   .rail-disciplines {
-//     display: inline-flex;
-//   }
-// }
-//
-// @media (min-width: 1280px) {
-//   .header-inner,
-//   .hero-content,
-//   .rail-inner {
-//     padding-left: 56px;
-//     padding-right: 56px;
-//   }
-//
-//   .hero-frame {
-//     inset: calc(var(--header-h) + 28px) 56px 76px 56px;
-//   }
-// }
 
 }
 </style>
