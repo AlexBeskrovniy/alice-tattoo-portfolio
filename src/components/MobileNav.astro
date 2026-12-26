@@ -1,0 +1,172 @@
+---
+import { MAIN_NAV } from "@lib/config";
+import TelegramBtn from "@components/TelegramBtn.astro";
+---
+
+<button
+    type="button"
+    class="menu-toggle"
+    id="menu-toggle"
+    aria-label="Открыть меню навигации"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu preview-icon"><path d="M4 5h16"/>
+        <path d="M4 12h16"/>
+        <path d="M4 19h16"/>
+    </svg>
+</button>
+
+<div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+        <div class="mobile-menu-top">
+            <span class="mono-text">НАВИГАЦИЯ</span>
+            <button type="button" class="mobile-menu-close" id="menu-close" aria-label="Закрыть меню">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x preview-icon">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+
+        <nav class="mobile-menu-nav" aria-label="Мобильная навигация">
+            {MAIN_NAV.map(item => (
+                <a href={item.href} class="mobile-menu-nav-link" data-mobile-nav-link>
+                    <span class="mobile-menu-nav-num">{item.num}</span>
+                    <span class="mobile-menu-nav-label">{item.label}</span>
+                </a>
+            ))}
+        </nav>
+
+        <div class="mobile-menu-footer">
+            <TelegramBtn />
+        </div>
+    </div>
+</div>
+
+<style lang="scss">
+    @use '../styles/mixins.scss' as *;
+    @use '../styles/const.scss' as *;
+
+    .menu-toggle {
+        @include btn;
+        padding: 0;
+        @include size($MOBILE_TOUCH_TARGET);
+
+        @include mediaQuery(md) {
+            display: none;
+        }
+    }
+
+    .mobile-menu {
+        position: fixed;
+        height: 100vh;
+        height: 100svh;
+        inset: 0;
+        z-index: 200;
+        background:
+        radial-gradient(circle at 85% 15%, rgba(150, 12, 23, 0.22) 0%, transparent 50%),
+        rgba(5, 5, 6, 0.97);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.4s var(--ease-editorial), visibility 0.4s;
+
+        &.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        &-inner {
+            height: 100%;
+            padding: 0px 20px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+        }
+
+        &-top {
+            height: var(--header-h);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line-crimson-soft);
+        }
+
+        &-close {
+            @include btn;
+            padding: 0;
+            @include size($MOBILE_TOUCH_TARGET);
+        }
+
+        &-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: auto;
+        }
+
+        &-nav {
+            display: flex;
+            flex-direction: column;
+
+            &-link {
+                display: flex;
+                align-items: baseline;
+                gap: 18px;
+                padding: 18px 0;
+                border-bottom: 1px solid var(--line-subtle);
+            }
+
+            &-num {
+                font-family: var(--font-display);
+                font-style: italic;
+                font-size: 16px;
+                color: var(--red-arterial);
+                min-width: 24px;
+            }
+
+            &-label {
+                font-family: var(--font-display);
+                font-size: 34px;
+                font-weight: 600;
+                letter-spacing: 0.01em;
+                color: var(--white-pure);
+            }
+        }
+    }
+</style>
+
+<script>
+    const DESKTOP_BREAKPOINT = '960px';
+    const notDesktop = window.matchMedia(`(width < ${DESKTOP_BREAKPOINT})`).matches;
+
+    if (notDesktop) {
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuClose = document.getElementById('menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('[data-mobile-nav-link]');
+
+        function openMenu() {
+            if (!mobileMenu || !menuToggle) return;
+            mobileMenu.classList.add('is-open');
+            document.body.classList.add('menu-open');
+        };
+
+        function closeMenu() {
+            if (!mobileMenu || !menuToggle) return;
+            mobileMenu.classList.remove('is-open');
+            document.body.classList.remove('menu-open');
+        };
+
+        menuToggle?.addEventListener('click', openMenu);
+        menuClose?.addEventListener('click', closeMenu);
+        mobileLinks.forEach((link) => link.addEventListener('click', closeMenu));
+    } else {
+        console.log("Nothing ran")
+    }
+</script>

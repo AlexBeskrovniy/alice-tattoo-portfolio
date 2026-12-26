@@ -88,14 +88,15 @@ const { title } = Astro.props;
 
     body {
         min-height: 100vh;
+        min-height: 100svh;
         background-color: var(--bg-void);
         overflow-x: clip;
         line-height: 1.5;
     }
 
-    // body.menu-open {
-    //     overflow: hidden;
-    // }
+    body.menu-open {
+        overflow: hidden;
+    }
 
     a {
         color: inherit;

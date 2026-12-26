@@ -28,3 +28,29 @@ $breakpoints: (
         height: $height;
     }
 }
+
+@mixin btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--line-medium);
+    background: rgba(5, 5, 6, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--white-stark);
+    transition:
+        border-color 0.25s ease,
+        color 0.25s ease,
+        background-color 0.25s ease;
+
+    &:hover {
+        border-color: var(--red-arterial);
+        color: var(--white-pure);
+        background: rgba(212, 20, 34, 0.14);
+    }
+}

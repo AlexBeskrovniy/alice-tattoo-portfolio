@@ -1,6 +1,7 @@
 ---
 import Logo from "@components/Logo.astro";
 import DesktopNav from "@components/DesktopNav.astro";
+import MobileNav from "@components/MobileNav.astro";
 ---
 <header class="header" id="main-header">
     <div class="header-inner">
@@ -8,21 +9,11 @@ import DesktopNav from "@components/DesktopNav.astro";
         <DesktopNav />
 
         <div class="header-actions">
-            <div class="header-tg-link" style={{'display': 'none'}}>
+            <div class="btn header-tg-link" style={{'display': 'none'}}>
                 <span class="header-tg-label">LANG</span>
             </div>
 
-            <button
-                type="button"
-                class="menu-toggle"
-                id="menu-toggle"
-                aria-label="Открыть меню навигации"
-                aria-expanded="false"
-                aria-controls="mobile-menu"
-            >
-                <span class="menu-line"></span>
-                <span class="menu-line"></span>
-            </button>
+            <MobileNav />
         </div>
     </div>
 </header>
@@ -30,6 +21,7 @@ import DesktopNav from "@components/DesktopNav.astro";
 
 <style lang="scss">
     @use '../styles/mixins.scss' as *;
+    @use '../styles/const.scss' as *;
 
     .header {
         position: fixed;
@@ -107,72 +99,13 @@ import DesktopNav from "@components/DesktopNav.astro";
         }
     }
 
-
-
-.header-tg-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 13px;
-  border: 1px solid var(--line-crimson-soft);
-  background: rgba(5, 5, 6, 0.42);
-  backdrop-filter: blur(6px);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  color: var(--white-pure);
-  transition:
-    border-color 0.25s ease,
-    background-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.header-tg-link:hover {
-  border-color: var(--red-arterial);
-  background: var(--red-crimson);
-  box-shadow: 0 0 20px var(--glow-crimson);
-}
-
-
-/* Кнопка мобильного меню */
-.menu-toggle {
-  width: 40px;
-  height: 36px;
-  border: 1px solid var(--line-medium);
-  background: rgba(5, 5, 6, 0.4);
-  backdrop-filter: blur(6px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
-
-        @include mediaQuery(md) {
-            display: none;
-        }
-}
-
-.menu-toggle:hover {
-  border-color: var(--red-arterial);
-  background: rgba(212, 20, 34, 0.15);
-}
-
-.menu-line {
-  width: 18px;
-  height: 1.5px;
-  background: var(--white-pure);
-  display: block;
-}
 </style>
 
 <script>
     const header = document.getElementById('main-header');
     const trigger = document.getElementById('main-header-trigger');
 
-    if (trigger) {
+    if (trigger && header) {
         const observer = new IntersectionObserver(([entry]) => {
             header.classList.toggle('is-scrolled', !entry.isIntersecting);
 

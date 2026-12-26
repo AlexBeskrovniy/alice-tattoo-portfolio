@@ -17,39 +17,21 @@
 
 <style lang="scss">
     @use '../styles/mixins.scss' as *;
+    @use '../styles/const.scss' as *;
 
     .btn {
         &-action {
             $root: &;
-            display: inline-flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            min-height: 54px;
+            @include btn;
+            min-height: #{$DESKTOP_BTN_HEIGHT};
             padding: 0 24px;
-            border: 1px solid var(--line-medium);
-            background: rgba(5, 5, 6, 0.45);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--white-stark);
-            transition:
-                border-color 0.25s ease,
-                color 0.25s ease,
-                background-color 0.25s ease;
+            justify-content: space-between;
 
             @include mediaQuery(sm) {
                 justify-content: center;
             }
 
             &:hover {
-                border-color: var(--red-arterial);
-                color: var(--white-pure);
-                background: rgba(212, 20, 34, 0.14);
-
                 #{$root}-arrows {
                     transform: translateY(3px);
                 }
